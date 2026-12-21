@@ -4,7 +4,7 @@
 
 TEST(DynamicByteArrayTest,
      OnNonDefaultConstructor_IfSizeIsPowerOfTwo_CapacityShouldBeSameAsSize) {
-    uint16_t size = 1 << 3;
+    uint32_t size = 1U << 3;
     DynamicByteArray array(size);
     EXPECT_EQ(array.getCapacity(), size);
 }
@@ -12,8 +12,8 @@ TEST(DynamicByteArrayTest,
 TEST(
     DynamicByteArrayTest,
     OnNonDefaultConstructor_IfSizeIsNotAPowerOfTwo_CapacityShouldBeTheNextPowerOfTwo) {
-    uint16_t size = 20;
-    uint16_t expectedCapacity = 32;
+    uint32_t size = 20U;
+    uint32_t expectedCapacity = 32U;
     DynamicByteArray array(size);
     EXPECT_EQ(array.getCapacity(), expectedCapacity);
 }
@@ -21,34 +21,34 @@ TEST(
 TEST(DynamicByteArrayTest,
      PushBack_WhenSizeAndCapacityAreZero_SizeIncrementsAndCapacityIsFour) {
     DynamicByteArray array;
-    array.push_back(3u);
+    array.push_back(3U);
 
-    EXPECT_EQ(array.getSize(), 1);
-    EXPECT_EQ(array.getCapacity(), 4);
+    EXPECT_EQ(array.getSize(), 1U);
+    EXPECT_EQ(array.getCapacity(), 4U);
 }
 
 TEST(DynamicByteArrayTest,
      PushBack_WhenSizeLessThanCapacity_SizeIncrementsAndCapacityIsUnchanged) {
-    uint16_t size = 20;
+    uint32_t size = 20U;
     DynamicByteArray array(size);
 
-    array.push_back(3u);
+    array.push_back(3U);
 
-    EXPECT_EQ(array.getSize(), size + 1);
-    EXPECT_EQ(array.getCapacity(), 32);
+    EXPECT_EQ(array.getSize(), size + 1U);
+    EXPECT_EQ(array.getCapacity(), 32U);
 }
 
 TEST(DynamicByteArrayTest,
      PushBack_WhenSizeEqualToCapacity_SizeIncrementsAndCapacityIsDoubled) {
-    uint16_t size = 16;
+    uint32_t size = 16U;
     DynamicByteArray array(size);
 
     EXPECT_EQ(array.getCapacity(), size);
 
-    array.push_back(3u);
+    array.push_back(3U);
 
-    EXPECT_EQ(array.getSize(), size + 1);
-    EXPECT_EQ(array.getCapacity(), 2 * size);
+    EXPECT_EQ(array.getSize(), size + 1U);
+    EXPECT_EQ(array.getCapacity(), 2U * size);
 }
 
 TEST(DynamicByteArrayTest,
@@ -58,7 +58,7 @@ TEST(DynamicByteArrayTest,
 
     EXPECT_EQ(DynamicByteArray::CAPACITY_LIMIT, array.getCapacity());
 
-    array.push_back(3u);
+    array.push_back(3U);
 
     EXPECT_EQ(array.getSize(), size);
     EXPECT_EQ(array.getCapacity(), DynamicByteArray::CAPACITY_LIMIT);
