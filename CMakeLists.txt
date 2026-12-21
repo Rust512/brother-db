@@ -6,6 +6,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+file(GLOB SUBDIRS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} *)
+foreach(SUBDIR ${SUBDIRS})
+    # Skip hidden directories like .zed or .git,
+    # and ensure it actually has a CMakeLists.txt
+    if(IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/${SUBDIR}
+       AND NOT ${SUBDIR} MATCHES "^\\."
+       AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${SUBDIR}/CMakeLists.txt)
+        add_subdirectory(${SUBDIR})
+    endif()
+endforeach()
+
+
 add_library(project_options INTERFACE)
 
 # Include all compile time warnings
