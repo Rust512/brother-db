@@ -2,10 +2,12 @@
 #include <cassert>
 #include <cstring>
 
-std::size_t DynamicBitSet::getSize() const { return bitset.getSize() * 8; }
+std::size_t DynamicBitSet::getCapacity() const { return bitset.getSize() * 8; }
+
+std::size_t DynamicBitSet::getSize() const { return size; }
 
 bool DynamicBitSet::test(std::size_t index) const {
-    assert(index < getSize() && "index out of bounds");
+    assert(index < size && "index out of bounds");
 
     size_t pos = index / 8ULL;
     size_t bitPos = index % 8ULL;
@@ -14,7 +16,7 @@ bool DynamicBitSet::test(std::size_t index) const {
 }
 
 void DynamicBitSet::set(std::size_t index) {
-    assert(index < getSize() && "index out of bounds");
+    assert(index < size && "index out of bounds");
 
     size_t pos = index / 8ULL;
     size_t bitPos = index % 8ULL;
@@ -23,7 +25,7 @@ void DynamicBitSet::set(std::size_t index) {
 }
 
 void DynamicBitSet::clear(std::size_t index) {
-    assert(index < getSize() && "index out of bounds");
+    assert(index < size && "index out of bounds");
 
     size_t pos = index / 8ULL;
     size_t bitPos = index % 8ULL;
@@ -33,14 +35,15 @@ void DynamicBitSet::clear(std::size_t index) {
 
 void DynamicBitSet::push_back(bool value) {
     // If the container is full, push another empty value in the container.
-    if (getSize() % 8 == 0) {
-        bitset.push_back(0);
+    if (getSize() == getCapacity()) {
+        bitset.push_back(0U);
     }
 
     if (value == false) {
         return;
     }
 
-    size_t index = getSize() - 1;
+    size_t index = size;
     set(index);
+    size++;
 }

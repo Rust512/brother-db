@@ -22,13 +22,14 @@ class DynamicByteArray {
 
 class DynamicBitSet {
   private:
-    std::size_t length = 0;
+    std::size_t size = 0;
     DynamicByteArray bitset;
 
   public:
     DynamicBitSet() = default;
     DynamicBitSet(std::size_t);
 
+    std::size_t getCapacity() const;
     std::size_t getSize() const;
     bool test(std::size_t) const;
     void set(std::size_t);
