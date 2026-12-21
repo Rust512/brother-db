@@ -1,4 +1,4 @@
-#include "DynamicBitSet.hpp"
+#include "DynamicByteArray.hpp"
 #include <cstdint>
 #include <gtest/gtest.h>
 
@@ -49,4 +49,17 @@ TEST(DynamicByteArrayTest,
 
     EXPECT_EQ(array.getSize(), size + 1);
     EXPECT_EQ(array.getCapacity(), 2 * size);
+}
+
+TEST(DynamicByteArrayTest,
+     PushBack_WhenSizeIsMaximum_SizeAndCapacityShouldBeSameAsMaximumCapacity) {
+    uint32_t size = DynamicByteArray::CAPACITY_LIMIT;
+    DynamicByteArray array(size);
+
+    EXPECT_EQ(DynamicByteArray::CAPACITY_LIMIT, array.getCapacity());
+
+    array.push_back(3u);
+
+    EXPECT_EQ(array.getSize(), size);
+    EXPECT_EQ(array.getCapacity(), DynamicByteArray::CAPACITY_LIMIT);
 }

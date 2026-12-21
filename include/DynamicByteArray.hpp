@@ -5,10 +5,12 @@
 class DynamicByteArray {
   private:
     uint8_t *data = nullptr;
-    uint16_t size = 0;
-    uint16_t capacity = 0;
+    uint32_t size = 0;
+    uint32_t capacity = 0;
 
   public:
+    static constexpr uint32_t CAPACITY_LIMIT = static_cast<uint32_t>(1U << 16);
+
     DynamicByteArray() = default;
     ~DynamicByteArray();
     DynamicByteArray(std::size_t);

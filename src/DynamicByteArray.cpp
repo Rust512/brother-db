@@ -7,7 +7,7 @@
 
 DynamicByteArray::DynamicByteArray(std::size_t size) {
     assert(size > 0 && "size should be non-zero");
-    assert(size <= UINT16_MAX && "size exceeds 65536");
+    assert(size <= DynamicByteArray::CAPACITY_LIMIT && "size exceeds 65536");
 
     capacity = 1;
     while (capacity < size) {
@@ -42,13 +42,13 @@ void DynamicByteArray::push_back(uint8_t value) {
         return;
     }
 
-    if (size == UINT16_MAX) {
+    if (size == DynamicByteArray::CAPACITY_LIMIT) {
         std::cerr << "Byte Array size cannot be increased further\n";
         return;
     }
 
-    uint16_t newCapacity =
-        capacity == 0 ? 4 : std::min<uint16_t>(UINT16_MAX, 2u * capacity);
+    uint32_t newCapacity =
+        capacity == 0 ? 4 : std::min<uint32_t>(DynamicByteArray::CAPACITY_LIMIT, 2u * capacity);
     uint8_t *newData = new uint8_t[newCapacity];
     if (size > 0) {
         std::memcpy(newData, data, size);
@@ -64,7 +64,7 @@ void DynamicByteArray::push_back(uint8_t value) {
 
 size_t DynamicByteArray::memorySize() const noexcept {
     // size of the data pointer depends on the CPU architecture.
-    return sizeof(data) + 2 * sizeof(uint16_t);
+    return sizeof(data) + sizeof(size) + sizeof(capacity);
 }
 
 size_t DynamicByteArray::getSize() const noexcept { return size; }
