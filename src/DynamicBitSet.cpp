@@ -6,6 +6,15 @@ std::size_t DynamicBitSet::getCapacity() const { return bitset.getSize() * 8; }
 
 std::size_t DynamicBitSet::getSize() const { return size; }
 
+DynamicBitSet::DynamicBitSet(std::size_t size) {
+    assert(size > 0 && "requested size should be greater than zero");
+    assert(size <= DynamicByteArray::CAPACITY_LIMIT &&
+           "requested size exceeds 65536");
+
+    bitset = DynamicByteArray((size + 7U) / 8U);
+    this->size = size;
+}
+
 bool DynamicBitSet::test(std::size_t index) const {
     assert(index < size && "index out of bounds");
 
