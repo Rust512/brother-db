@@ -21,6 +21,10 @@ TEST(
     uint32_t expectedCapacity = 32U;
     DynamicByteArray array(size);
     EXPECT_EQ(array.getCapacity(), expectedCapacity);
+
+    for (auto i = static_cast<uint32_t>(0); i < size; i++) {
+        EXPECT_EQ(array[i], static_cast<uint32_t>(0));
+    }
 }
 
 TEST(DynamicByteArrayTest,
