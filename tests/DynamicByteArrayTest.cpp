@@ -2,11 +2,16 @@
 #include <cstdint>
 #include <gtest/gtest.h>
 
-TEST(DynamicByteArrayTest,
-     OnNonDefaultConstructor_IfSizeIsPowerOfTwo_CapacityShouldBeSameAsSize) {
+TEST(
+    DynamicByteArrayTest,
+    OnNonDefaultConstructor_IfSizeIsPowerOfTwo_CapacityShouldBeSameAsSizeAndAllValuesZero) {
     uint32_t size = 1U << 3;
     DynamicByteArray array(size);
     EXPECT_EQ(array.getCapacity(), size);
+
+    for (auto i = static_cast<uint32_t>(0); i < size; i++) {
+        EXPECT_EQ(array[i], static_cast<uint32_t>(0));
+    }
 }
 
 TEST(

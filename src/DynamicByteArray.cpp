@@ -15,6 +15,11 @@ DynamicByteArray::DynamicByteArray(std::size_t size) {
     }
 
     data = new uint8_t[capacity];
+
+    for (size_t i = 0; i < capacity; i++) {
+        data[i] = static_cast<uint8_t>(0);
+    }
+
     this->size = size;
 }
 
@@ -48,7 +53,9 @@ void DynamicByteArray::push_back(uint8_t value) {
     }
 
     uint32_t newCapacity =
-        capacity == 0 ? 4 : std::min<uint32_t>(DynamicByteArray::CAPACITY_LIMIT, 2u * capacity);
+        capacity == 0 ? 4
+                      : std::min<uint32_t>(DynamicByteArray::CAPACITY_LIMIT,
+                                           2u * capacity);
     uint8_t *newData = new uint8_t[newCapacity];
     if (size > 0) {
         std::memcpy(newData, data, size);
