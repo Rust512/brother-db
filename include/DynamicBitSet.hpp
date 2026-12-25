@@ -10,6 +10,7 @@ class DynamicBitSet {
   public:
     DynamicBitSet() = default;
     DynamicBitSet(std::size_t);
+    DynamicBitSet(const DynamicByteArray &);
 
     std::size_t getCapacity() const;
     std::size_t getSize() const;
