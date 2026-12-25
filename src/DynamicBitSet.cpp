@@ -6,6 +6,10 @@ std::size_t DynamicBitSet::getCapacity() const { return bitset.getSize() * 8; }
 
 std::size_t DynamicBitSet::getSize() const { return size; }
 
+const DynamicByteArray &DynamicBitSet::getContent() const {
+    return bitset;
+}
+
 DynamicBitSet::DynamicBitSet(const DynamicByteArray &byteArray)
     : size(0U), bitset(byteArray) {}
 

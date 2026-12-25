@@ -13,6 +13,7 @@ class DynamicBitSet {
     DynamicBitSet(const DynamicByteArray &);
 
     std::size_t getCapacity() const;
+    const DynamicByteArray &getContent() const;
     std::size_t getSize() const;
     bool test(std::size_t) const;
     void set(std::size_t);
